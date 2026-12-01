@@ -798,6 +798,10 @@ class DotenvEditor
      */
     protected function getDotenvPackageVersion()
     {
+        if (class_exists(\Composer\InstalledVersions::class) && \Composer\InstalledVersions::isInstalled('vlucas/phpdotenv')) {
+            return preg_replace('/[a-zA-Z]/', '', \Composer\InstalledVersions::getPrettyVersion('vlucas/phpdotenv'));
+        }
+
         $composerLock  = $this->app->basePath() . DIRECTORY_SEPARATOR . 'composer.lock';
         $arrayContent  = json_decode(file_get_contents($composerLock), true);
         $dotenvPackage = array_values(array_filter($arrayContent['packages'], function ($packageInfo, $index) {
